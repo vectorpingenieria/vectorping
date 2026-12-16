@@ -4,7 +4,12 @@ import multer from 'multer';
 import path from 'path';
 import {fileURLToPath} from 'url';
 import {createServer as createViteServer} from 'vite';
-import {dispatchContactEmail, uploadMiddleware, type UploadedAttachment} from './server/contactService.ts';
+import {
+  dispatchContactEmail,
+  getMailConfigStatus,
+  uploadMiddleware,
+  type UploadedAttachment,
+} from './server/contactService.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -18,7 +23,12 @@ async function startServer() {
   app.use(express.json({limit: '1mb'}));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ok: true, service: 'Vector Plus Ingeniería'});
+    res.json({ok: true, service: 'Vector Plus Ingeniería', ...getMailConfigStatus()});
+  });
+
+  app.get('/api/contact', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({ok: true, ...getMailConfigStatus()});
   });
 
   app.post('/api/contact', (req, res) => {

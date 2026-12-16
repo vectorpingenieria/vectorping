@@ -1,6 +1,11 @@
 import type {IncomingMessage, ServerResponse} from 'http';
 import multer from 'multer';
-import {dispatchContactEmail, uploadMiddleware, type UploadedAttachment} from '../server/contactService.ts';
+import {
+  dispatchContactEmail,
+  getMailConfigStatus,
+  uploadMiddleware,
+  type UploadedAttachment,
+} from '../server/contactService.ts';
 
 export const config = {
   api: {
@@ -8,9 +13,16 @@ export const config = {
   },
 };
 
+interface UploadedFileShape {
+  originalname: string;
+  mimetype: string;
+  size: number;
+  buffer: Buffer;
+}
+
 interface MulterRequest extends IncomingMessage {
   body?: Record<string, unknown>;
-  files?: Express.Multer.File[];
+  files?: UploadedFileShape[];
 }
 
 function runMulter(req: MulterRequest, res: ServerResponse): Promise<void> {
@@ -26,12 +38,18 @@ function runMulter(req: MulterRequest, res: ServerResponse): Promise<void> {
 function sendJson(res: ServerResponse, statusCode: number, payload: unknown): void {
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
   res.end(JSON.stringify(payload));
 }
 
 export default async function handler(req: MulterRequest, res: ServerResponse) {
+  if (req.method === 'GET') {
+    const status = getMailConfigStatus();
+    return sendJson(res, 200, {ok: true, ...status});
+  }
+
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return sendJson(res, 405, {ok: false, message: 'Método no permitido.'});
   }
 

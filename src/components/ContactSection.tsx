@@ -47,6 +47,11 @@ export function ContactSection({
   const [files, setFiles] = useState<File[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<SubmitFeedback | null>(null);
+  const [serverMailStatus, setServerMailStatus] = useState<{
+    checked: boolean;
+    configured: boolean;
+    provider: 'resend' | 'smtp' | null;
+  }>({checked: false, configured: true, provider: null});
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -54,6 +59,33 @@ export function ContactSection({
       setServiceType(selectedService);
     }
   }, [selectedService]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/contact', {method: 'GET', signal: controller.signal})
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            ok?: boolean;
+            configured?: boolean;
+            provider?: 'resend' | 'smtp' | null;
+          } | null,
+        ) => {
+          if (!data || typeof data.configured !== 'boolean') return;
+          setServerMailStatus({
+            checked: true,
+            configured: data.configured,
+            provider: data.provider ?? null,
+          });
+        },
+      )
+      .catch(() => {
+        // Silencioso: si falla la comprobación previa, el envío POST responderá directamente
+      });
+
+    return () => controller.abort();
+  }, []);
 
   const handleFilesChange = (event: ChangeEvent<HTMLInputElement>) => {
     const incoming = Array.from(event.target.files || []);
@@ -194,6 +226,7 @@ export function ContactSection({
       } | null;
 
       if (response.ok && payload?.ok) {
+        setServerMailStatus((prev) => ({...prev, checked: true, configured: true}));
         setFeedback({
           type: 'success',
           message:
@@ -213,11 +246,12 @@ export function ContactSection({
       }
 
       if (payload?.code === 'MAIL_NOT_CONFIGURED') {
+        setServerMailStatus({checked: true, configured: false, provider: null});
         setFeedback({
           type: 'config_pending',
           message:
             payload.message ||
-            'Falta configurar la clave de envío de correo (RESEND_API_KEY o SMTP) en el servidor.',
+            'El servidor no detecta la variable RESEND_API_KEY en el entorno en ejecución.',
         });
         return;
       }
@@ -563,6 +597,51 @@ export function ContactSection({
                 </label>
               </div>
 
+              {/* Aviso si el servidor confirma que falta configurar RESEND_API_KEY */}
+              {serverMailStatus.checked && !serverMailStatus.configured && !feedback && (
+                <div
+                  role="status"
+                  className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+                >
+                  <div className="flex items-start gap-3">
+                    <AlertCircle
+                      className="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
+                      aria-hidden="true"
+                    />
+                    <div className="space-y-1.5 text-xs text-amber-900">
+                      <p className="text-sm font-semibold text-amber-950">
+                        Envío automático pendiente de activar en este servidor
+                      </p>
+                      <p>
+                        El servidor actual no detecta la variable de entorno{' '}
+                        <code className="font-mono font-semibold">RESEND_API_KEY</code>. Si ya la
+                        has guardado en Vercel, realiza un <strong>Redeploy</strong> del proyecto
+                        para que el servidor aplique la variable. También puedes enviar tu consulta
+                        directamente por WhatsApp o correo:
+                      </p>
+                      <div className="flex flex-wrap gap-2 pt-1.5">
+                        <a
+                          href={buildMailtoHref()}
+                          className="inline-flex items-center gap-1.5 rounded-md bg-slate-900 px-3 py-1.5 font-semibold text-white hover:bg-slate-800"
+                        >
+                          <Mail className="h-3.5 w-3.5" />
+                          <span>Abrir en tu correo</span>
+                        </a>
+                        <a
+                          href={buildWhatsappFallbackHref()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 font-semibold text-white hover:bg-emerald-700"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          <span>Enviar por WhatsApp</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Mensajes de estado tras envío */}
               {feedback && (
                 <div
@@ -604,10 +683,11 @@ export function ContactSection({
                       {feedback.type === 'config_pending' && (
                         <div className="space-y-2 text-xs text-amber-900">
                           <p>
-                            Mientras se configuran las credenciales de correo automático en Vercel
-                            (<code className="font-mono">RESEND_API_KEY</code> o{' '}
-                            <code className="font-mono">SMTP_USER/SMTP_PASS</code>), puedes enviar
-                            tu solicitud directamente con un clic:
+                            El servidor no recibe todavía{' '}
+                            <code className="font-mono font-semibold">RESEND_API_KEY</code> en este
+                            despliegue. Si acabas de configurarla en Vercel, ejecuta un{' '}
+                            <strong>Redeploy</strong>. Mientras tanto, puedes enviar tu solicitud
+                            directamente con un clic:
                           </p>
                           <div className="flex flex-wrap gap-2 pt-1">
                             <a

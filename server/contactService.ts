@@ -30,6 +30,13 @@ export interface ContactDispatchResult {
   clientReceiptSent?: boolean;
 }
 
+export interface MailConfigStatus {
+  configured: boolean;
+  provider: 'resend' | 'smtp' | null;
+  hasResend: boolean;
+  hasSmtp: boolean;
+}
+
 const ALLOWED_SERVICES = new Set([
   'Homologación de reformas de vehículos',
   'Homologación de autocaravanas y camper',
@@ -50,6 +57,24 @@ const ALLOWED_MIME_TYPES = new Set([
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB por archivo
 const MAX_FILES_COUNT = 5;
+
+function readEnv(name: string): string {
+  const raw = process.env[name];
+  if (typeof raw !== 'string') return '';
+  return raw.trim().replace(/^["']|["']$/g, '').trim();
+}
+
+export function getMailConfigStatus(): MailConfigStatus {
+  const hasResend = Boolean(readEnv('RESEND_API_KEY'));
+  const hasSmtp = Boolean(readEnv('SMTP_USER') && readEnv('SMTP_PASS'));
+
+  return {
+    configured: hasResend || hasSmtp,
+    provider: hasResend ? 'resend' : hasSmtp ? 'smtp' : null,
+    hasResend,
+    hasSmtp,
+  };
+}
 
 export const uploadMiddleware = multer({
   storage: multer.memoryStorage(),
@@ -236,7 +261,7 @@ export async function dispatchContactEmail(
   }
 
   const data = validation.data;
-  const recipientEmail = process.env.CONTACT_RECIPIENT_EMAIL?.trim() || 'vectorpingenieria@gmail.com';
+  const recipientEmail = readEnv('CONTACT_RECIPIENT_EMAIL') || 'vectorpingenieria@gmail.com';
   const subject = `[Presupuesto] ${data.serviceType} - ${data.vehicleModel} (${data.fullName})`;
 
   const safeAttachments = files.map((file) => ({
@@ -245,13 +270,13 @@ export async function dispatchContactEmail(
     contentType: file.mimeType,
   }));
 
-  // 1. Intento vía Resend (recomendado en Vercel)
-  const resendKey = process.env.RESEND_API_KEY?.trim();
+  // 1. Intento vía Resend (solo requiere RESEND_API_KEY; nunca exige SMTP)
+  const resendKey = readEnv('RESEND_API_KEY');
   if (resendKey) {
     try {
       const resend = new Resend(resendKey);
-      const fromAddress =
-        process.env.RESEND_FROM_EMAIL?.trim() || 'Vector Plus Ingeniería <onboarding@resend.dev>';
+      const customFrom = readEnv('RESEND_FROM_EMAIL');
+      const fromAddress = customFrom || 'Vector Plus Ingeniería <onboarding@resend.dev>';
 
       const adminRes = await resend.emails.send({
         from: fromAddress,
@@ -259,10 +284,14 @@ export async function dispatchContactEmail(
         replyTo: data.email,
         subject,
         html: buildAdminEmailHtml(data, safeAttachments.length),
-        attachments: safeAttachments.map((a) => ({
-          filename: a.filename,
-          content: a.content,
-        })),
+        ...(safeAttachments.length > 0
+          ? {
+              attachments: safeAttachments.map((a) => ({
+                filename: a.filename,
+                content: a.content,
+              })),
+            }
+          : {}),
       });
 
       if (adminRes.error) {
@@ -275,7 +304,7 @@ export async function dispatchContactEmail(
       }
 
       let clientReceiptSent = false;
-      if (process.env.RESEND_FROM_EMAIL?.trim()) {
+      if (customFrom) {
         const clientRes = await resend.emails.send({
           from: fromAddress,
           to: [data.email],
@@ -307,13 +336,13 @@ export async function dispatchContactEmail(
     }
   }
 
-  // 2. Intento vía SMTP (Nodemailer: Gmail App Password u otro servidor SMTP)
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS?.trim();
+  // 2. Alternativa vía SMTP (solo si RESEND_API_KEY no está configurada)
+  const smtpUser = readEnv('SMTP_USER');
+  const smtpPass = readEnv('SMTP_PASS');
   if (smtpUser && smtpPass) {
     try {
-      const smtpHost = process.env.SMTP_HOST?.trim() || 'smtp.gmail.com';
-      const smtpPort = Number(process.env.SMTP_PORT || 465);
+      const smtpHost = readEnv('SMTP_HOST') || 'smtp.gmail.com';
+      const smtpPort = Number(readEnv('SMTP_PORT') || 465);
 
       const transporter = nodemailer.createTransport({
         host: smtpHost,
@@ -369,12 +398,12 @@ export async function dispatchContactEmail(
     }
   }
 
-  // 3. Sin credenciales configuradas todavía en el entorno
+  // 3. Sin credenciales configuradas en el servidor en ejecución
   return {
     ok: false,
     status: 503,
     code: 'MAIL_NOT_CONFIGURED',
     message:
-      'El envío automático por correo requiere configurar RESEND_API_KEY o SMTP_USER/SMTP_PASS en las variables de entorno del servidor.',
+      'El servidor no detecta la variable RESEND_API_KEY en el entorno actual. Si la acabas de añadir en Vercel, ejecuta un Redeploy para aplicarla.',
   };
 }
