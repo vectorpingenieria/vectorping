@@ -1,6 +1,6 @@
 {
   "name": "Vector Plus Ingeniería",
-  "description": "Ingeniería especializada en homologación de vehículos, reformas de importancia, camperizaciones, autocaravanas y fichas técnicas reducidas desde 35 €.",
+  "description": "Ingeniería especializada en homologación de vehículos, reformas de importancia, camperizaciones, autocaravanas y fichas técnicas reducidas con opción express en 4 horas.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

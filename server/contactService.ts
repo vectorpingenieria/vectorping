@@ -40,7 +40,7 @@ export interface MailConfigStatus {
 const ALLOWED_SERVICES = new Set([
   'Homologación de reformas de vehículos',
   'Homologación de autocaravanas y camper',
-  'Ficha técnica reducida (desde 35 €)',
+  'Ficha técnica reducida (express en 4 h)',
   'Homologación individual / importación',
   'Informes y documentación técnica',
   'Asesoramiento ITV',

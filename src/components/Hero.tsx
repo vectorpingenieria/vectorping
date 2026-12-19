@@ -29,10 +29,8 @@ export function Hero() {
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
           <div className="max-w-3xl">
             <p className="mb-4 text-sm font-semibold tracking-wide text-blue-400">
-              Ingeniería del automóvil · Homologaciones · Fichas reducidas desde{' '}
-              <span className="font-mono text-orange-400 tabular-nums">
-                {COMPANY_CONFIG.reducedSheetBasePrice}
-              </span>
+              Ingeniería del automóvil · Homologaciones · Fichas reducidas{' '}
+              <span className="text-orange-400">express en 4 h</span>
             </p>
 
             <h1 className="max-w-2xl text-balance text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
@@ -72,7 +70,7 @@ export function Hero() {
                 ·
               </span>
               <span className="text-slate-300">
-                Tramitación de fichas reducidas en{' '}
+                Fichas reducidas con opción express en{' '}
                 <strong className="font-semibold text-white">
                   {COMPANY_CONFIG.reducedSheetTurnaround}
                 </strong>{' '}

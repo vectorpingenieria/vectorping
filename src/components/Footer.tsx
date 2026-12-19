@@ -19,8 +19,8 @@ export function Footer({onOpenLegal}: FooterProps) {
             </p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
               Ingeniería especializada en homologación de reformas de vehículos, camperizaciones,
-              autocaravanas, homologaciones individuales y fichas técnicas reducidas desde{' '}
-              {COMPANY_CONFIG.reducedSheetBasePrice}.
+              autocaravanas, homologaciones individuales y fichas técnicas reducidas con opción
+              express en {COMPANY_CONFIG.reducedSheetTurnaround}.
             </p>
             <div className="mt-5 flex flex-col gap-2.5 text-sm">
               <a

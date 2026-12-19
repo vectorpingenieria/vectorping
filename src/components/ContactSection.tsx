@@ -336,11 +336,7 @@ export function ContactSection({
             {/* Recordatorio comercial + documentación útil */}
             <div className="mt-6 rounded-xl border border-slate-800 bg-[#0B1220] p-6 text-white">
               <p className="text-sm font-semibold text-orange-400">
-                Fichas reducidas desde{' '}
-                <span className="font-mono tabular-nums">
-                  {COMPANY_CONFIG.reducedSheetBasePrice}
-                </span>{' '}
-                · Posibilidad en {COMPANY_CONFIG.reducedSheetTurnaround}
+                Fichas reducidas · Opción express en {COMPANY_CONFIG.reducedSheetTurnaround}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
                 Para agilizar la valoración, puedes adjuntar fotos de la{' '}

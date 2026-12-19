@@ -54,7 +54,7 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
           </p>
         </div>
 
-        {/* Destacado comercial Fichas Reducidas desde 35 € */}
+        {/* Destacado comercial Fichas Reducidas express en 4 h */}
         <div className="mt-10 flex flex-col justify-between gap-6 rounded-xl border border-blue-200 bg-slate-900 p-6 text-white sm:p-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-3 text-sm font-semibold text-orange-400">
@@ -64,25 +64,23 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
               </span>
               <span className="inline-flex items-center gap-1.5 text-blue-300">
                 <Clock className="h-4 w-4" aria-hidden="true" />
-                Posibilidad de tramitación en {COMPANY_CONFIG.reducedSheetTurnaround}
+                Disponible en modalidad express
               </span>
             </div>
             <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Fichas Técnicas Reducidas desde{' '}
-              <span className="font-mono text-orange-400 tabular-nums">
-                {COMPANY_CONFIG.reducedSheetBasePrice}
-              </span>
+              Fichas Técnicas Reducidas{' '}
+              <span className="text-orange-400">express en {COMPANY_CONFIG.reducedSheetTurnaround}</span>
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
               Documentación técnica para la matriculación de vehículos importados y procedentes de la
-              Unión Europea, con entrega ágil en 24 horas cuando la documentación del vehículo lo
-              permite.
+              Unión Europea, con posibilidad de tramitación express en {COMPANY_CONFIG.reducedSheetTurnaround}{' '}
+              cuando la documentación del vehículo lo permite.
             </p>
           </div>
           <div className="shrink-0">
             <button
               type="button"
-              onClick={() => handleConsultClick('Ficha técnica reducida (desde 35 €)')}
+              onClick={() => handleConsultClick('Ficha técnica reducida (express en 4 h)')}
               className="inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg bg-orange-600 px-6 py-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-orange-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
             >
               <span>Solicitar ficha reducida</span>

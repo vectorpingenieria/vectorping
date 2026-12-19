@@ -29,7 +29,7 @@ export function GallerySection({onRequestSimilar}: GallerySectionProps) {
       item.category === 'Camper y Autocaravanas'
         ? 'Homologación de autocaravanas y camper'
         : item.category === 'Importación'
-          ? 'Ficha técnica reducida (desde 35 €)'
+          ? 'Ficha técnica reducida (express en 4 h)'
           : 'Homologación de reformas de vehículos';
 
     setSelectedItem(null);

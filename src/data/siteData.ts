@@ -44,8 +44,7 @@ export const COMPANY_CONFIG = {
   phoneHref: 'tel:+34655094099',
   whatsappHref:
     'https://wa.me/34655094099?text=Hola%20Vector%20Plus%20Ingenier%C3%ADa%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20una%20homologaci%C3%B3n.',
-  reducedSheetBasePrice: '35 €',
-  reducedSheetTurnaround: '24 horas',
+  reducedSheetTurnaround: '4 horas',
 };
 
 export const HERO_CONTENT = {
@@ -135,11 +134,11 @@ export const SERVICES_LIST: ServiceItem[] = [
     number: '03',
     title: 'FICHAS REDUCIDAS',
     shortTitle: 'Fichas Reducidas',
-    formOptionValue: 'Ficha técnica reducida (desde 35 €)',
+    formOptionValue: 'Ficha técnica reducida (express en 4 h)',
     summary:
       'Redacción ágil y precisa de fichas técnicas reducidas firmadas por ingeniero competente para la matriculación de vehículos importados en España.',
-    highlightTag: 'Desde 35 €',
-    highlightNote: 'Posibilidad de tramitación en 24 horas cuando la documentación lo permita.',
+    highlightTag: 'Express · 4 h',
+    highlightNote: 'Posibilidad de tramitación express en 4 horas cuando la documentación lo permita.',
     image: '/src/assets/images/imported_tourer_bay_1797432617029.jpg',
     imageAlt: 'Turismo europeo importado en zona de verificación técnica para emisión de ficha reducida',
     iconName: 'fileCheck',
@@ -308,7 +307,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-coste',
     question: '¿Cuánto cuesta homologar una reforma?',
     answer:
-      'El importe varía según la complejidad de la modificación, el número de reformas incluidas y los documentos reglamentarios exigidos (como proyecto técnico, certificado de taller o informe de conformidad). En el caso de fichas técnicas reducidas, el servicio parte desde 35 €. Solicita presupuesto sin compromiso para darte una valoración exacta tras revisar tu caso.',
+      'El importe varía según la complejidad de la modificación, el número de reformas incluidas y los documentos reglamentarios exigidos (como proyecto técnico, certificado de taller o informe de conformidad). Solicita presupuesto sin compromiso para darte una valoración exacta tras revisar tu caso.',
   },
   {
     id: 'faq-documentacion',
@@ -320,7 +319,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-plazos',
     question: '¿Cuánto tarda una homologación?',
     answer:
-      'El plazo depende del tipo de expediente y de si requiere intervención de laboratorio acreditado u otros organismos. Las fichas técnicas reducidas pueden tramitarse en 24 horas cuando la documentación del vehículo lo permite. Para reformas de importancia, te indicamos una estimación realista al estudiar tu proyecto.',
+      'El plazo depende del tipo de expediente y de si requiere intervención de laboratorio acreditado u otros organismos. Las fichas técnicas reducidas pueden solicitarse en modalidad express en 4 horas cuando la documentación del vehículo lo permite. Para reformas de importancia, te indicamos una estimación realista al estudiar tu proyecto.',
   },
   {
     id: 'faq-camper',
@@ -351,7 +350,7 @@ export const FAQ_ITEMS: FaqItem[] = [
 export const SERVICE_FORM_OPTIONS: string[] = [
   'Homologación de reformas de vehículos',
   'Homologación de autocaravanas y camper',
-  'Ficha técnica reducida (desde 35 €)',
+  'Ficha técnica reducida (express en 4 h)',
   'Homologación individual / importación',
   'Informes y documentación técnica',
   'Asesoramiento ITV',
