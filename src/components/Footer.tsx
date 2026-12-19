@@ -14,9 +14,18 @@ export function Footer({onOpenLegal}: FooterProps) {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-display text-lg font-bold tracking-tight text-white">
-              {COMPANY_CONFIG.brandName}
-            </p>
+            <a
+              href="#inicio"
+              aria-label={COMPANY_CONFIG.brandName}
+              className="inline-flex items-center transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
+            >
+              <img
+                src={COMPANY_CONFIG.logoHorizontal}
+                alt={COMPANY_CONFIG.brandName}
+                className="h-11 w-auto object-contain mix-blend-lighten sm:h-12"
+                loading="lazy"
+              />
+            </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
               Ingeniería especializada en homologación de reformas de vehículos, camperizaciones,
               autocaravanas, homologaciones individuales y fichas técnicas reducidas con opción

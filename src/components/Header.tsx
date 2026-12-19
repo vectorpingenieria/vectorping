@@ -19,37 +19,19 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0B1220]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6 lg:px-8">
-        {/* Zona 1: Marca en una línea */}
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+        {/* Zona 1: Logo principal Vector Plus Ingeniería */}
         <a
           href="#inicio"
-          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-base font-bold tracking-tight text-white transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500 sm:text-lg"
+          aria-label={COMPANY_CONFIG.brandName}
+          className="inline-flex shrink-0 items-center transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 32 32"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <rect width="32" height="32" rx="6" fill="#1D4ED8" />
-            <path
-              d="M7 10L13.5 23L20 10"
-              stroke="#FFFFFF"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M22.5 11.5V20.5M18 16H27"
-              stroke="#F97316"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span>{COMPANY_CONFIG.brandName}</span>
+          <img
+            src={COMPANY_CONFIG.logoHorizontal}
+            alt={COMPANY_CONFIG.brandName}
+            className="h-10 w-auto object-contain mix-blend-lighten sm:h-12"
+            loading="eager"
+          />
         </a>
 
         {/* Zona 2: Enlaces de navegación */}

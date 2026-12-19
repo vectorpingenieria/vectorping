@@ -45,6 +45,8 @@ export const COMPANY_CONFIG = {
   whatsappHref:
     'https://wa.me/34655094099?text=Hola%20Vector%20Plus%20Ingenier%C3%ADa%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20una%20homologaci%C3%B3n.',
   reducedSheetTurnaround: '4 horas',
+  logoHorizontal: '/assets/aistudio/logo2_14eee1eb.jpeg',
+  logoIcon: '/assets/aistudio/llogo1_147a12ca.jpeg',
 };
 
 export const HERO_CONTENT = {

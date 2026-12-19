@@ -349,13 +349,23 @@ export function ContactSection({
 
           {/* Columna derecha: Formulario de presupuesto */}
           <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
-            <h3 className="text-xl font-bold text-slate-900">
-              Formulario de solicitud de presupuesto
-            </h3>
-            <p className="mt-1 text-sm text-slate-600">
-              Los datos y archivos adjuntos se envían directamente al correo técnico de{' '}
-              <span className="font-medium text-slate-800">{COMPANY_CONFIG.brandName}</span>.
-            </p>
+            <div className="flex items-center gap-3.5">
+              <img
+                src={COMPANY_CONFIG.logoIcon}
+                alt="Vector Plus Ingeniería"
+                className="h-12 w-12 shrink-0 object-contain mix-blend-multiply"
+                loading="lazy"
+              />
+              <div>
+                <h3 className="text-xl font-bold text-slate-900">
+                  Formulario de solicitud de presupuesto
+                </h3>
+                <p className="mt-0.5 text-sm text-slate-600">
+                  Los datos y archivos adjuntos se envían directamente al correo técnico de{' '}
+                  <span className="font-medium text-slate-800">{COMPANY_CONFIG.brandName}</span>.
+                </p>
+              </div>
+            </div>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
