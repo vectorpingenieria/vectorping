@@ -18,18 +18,18 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0B1220]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-8">
         {/* Zona 1: Logo principal Vector Plus Ingeniería */}
         <a
           href="#inicio"
           aria-label={COMPANY_CONFIG.brandName}
-          className="inline-flex shrink-0 items-center rounded-lg bg-white px-3 py-1 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
+          className="inline-flex shrink-0 items-center transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
         >
           <img
             src={COMPANY_CONFIG.logoHorizontal}
             alt={COMPANY_CONFIG.brandName}
-            className="h-8 w-auto object-contain sm:h-10"
+            className="h-10 w-auto object-contain sm:h-12"
             loading="eager"
           />
         </a>
@@ -40,7 +40,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="shrink-0 whitespace-nowrap text-sm font-medium text-slate-300 underline-offset-8 transition-colors duration-150 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
+              className="shrink-0 whitespace-nowrap text-sm font-medium text-slate-700 underline-offset-8 transition-colors duration-150 hover:text-blue-600 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
             >
               {link.label}
             </a>
@@ -51,7 +51,7 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-3">
           <a
             href="#presupuesto"
-            className="hidden shrink-0 whitespace-nowrap rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:inline-flex"
+            className="hidden shrink-0 whitespace-nowrap rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:inline-flex"
           >
             Solicitar presupuesto
           </a>
@@ -61,7 +61,7 @@ export function Header() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-700 text-slate-200 transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-blue-500 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-300 text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-blue-500 lg:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -72,7 +72,7 @@ export function Header() {
       {mobileOpen && (
         <nav
           aria-label="Navegación móvil"
-          className="border-t border-slate-800 bg-[#0B1220] px-4 py-4 lg:hidden"
+          className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
@@ -80,7 +80,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={handleNavClick}
-                className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-base font-medium text-slate-200 transition-colors hover:bg-slate-800 hover:text-white"
+                className="flex min-h-[44px] items-center rounded-lg px-3 py-2 text-base font-medium text-slate-800 transition-colors hover:bg-slate-100 hover:text-blue-600"
               >
                 {link.label}
               </a>
