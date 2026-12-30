@@ -2,6 +2,7 @@ import {
   AlertCircle,
   CheckCircle2,
   FileUp,
+  Instagram,
   Loader2,
   Mail,
   MessageCircle,
@@ -322,6 +323,7 @@ export function ContactSection({
                 </div>
               </a>
 
+              <a href="https://www.instagram.com/vectorplus_ingenieria/" target="_blank" rel="noopener noreferrer" className="flex min-h-[48px] items-center gap-3.5 rounded-lg border border-slate-200 p-3.5 text-slate-900 transition-colors hover:border-blue-600"><Instagram className="h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" /><div><span className="block text-[10px] font-bold tracking-wider text-slate-400 uppercase">Instagram</span><span className="mt-0.5 block text-sm font-bold">@vectorplus_ingenieria</span></div></a>
               <a
                 href={COMPANY_CONFIG.whatsappHref}
                 target="_blank"
