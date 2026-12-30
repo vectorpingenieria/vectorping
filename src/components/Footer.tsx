@@ -1,4 +1,4 @@
-import {Mail, Phone} from 'lucide-react';
+import {Instagram, Mail, Phone} from 'lucide-react';
 import {COMPANY_CONFIG, SERVICES_LIST} from '../data/siteData';
 import type {LegalModalTab} from './LegalModal';
 
@@ -46,6 +46,7 @@ export function Footer({onOpenLegal}: FooterProps) {
                 <Mail className="h-4 w-4 text-blue-400" aria-hidden="true" />
                 <span>{COMPANY_CONFIG.email}</span>
               </a>
+            <a href="https://www.instagram.com/vectorplus_ingenieria/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-slate-200 transition-colors hover:text-white"><Instagram className="h-4 w-4 text-blue-400" aria-hidden="true" /><span>@vectorplus_ingenieria</span></a>
             </div>
           </div>
 
