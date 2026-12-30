@@ -24,12 +24,12 @@ export function Header() {
         <a
           href="#inicio"
           aria-label={COMPANY_CONFIG.brandName}
-          className="inline-flex shrink-0 items-center transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
+          className="inline-flex shrink-0 items-center rounded-lg bg-white px-3 py-1 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
         >
           <img
             src={COMPANY_CONFIG.logoHorizontal}
             alt={COMPANY_CONFIG.brandName}
-            className="h-10 w-auto object-contain mix-blend-lighten sm:h-12"
+            className="h-8 w-auto object-contain sm:h-10"
             loading="eager"
           />
         </a>
