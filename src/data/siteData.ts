@@ -52,7 +52,7 @@ export const COMPANY_CONFIG = {
 export const HERO_CONTENT = {
   headline: 'TU VEHÍCULO, LEGAL Y HOMOLOGADO.',
   subtitle:
-    'En Vector Plus Ingeniería hacemos realidad tus proyectos de modificación de vehículos, gestionando toda la documentación técnica necesaria para que puedas circular legalmente.',
+    'Homologaciones y reformas de vehículos con y sin proyecto técnico: te asesoramos, preparamos la documentación y te acompañamos en el paso por ITV.',
   primaryCta: 'SOLICITAR PRESUPUESTO',
   secondaryCta: 'CONSULTAR SERVICIOS',
   heroImage: '/src/assets/images/hero_modified_coupe_1797432615602.jpg',
