@@ -1,6 +1,6 @@
 {
   "name": "Vector Plus Ingeniería",
-  "description": "Ingeniería especializada en homologación de vehículos, reformas de importancia, camperizaciones, autocaravanas y fichas técnicas reducidas con opción express en 4 horas.",
+  "description": "Homologaciones y reformas de vehículos con y sin proyecto técnico. Asesoría técnica, informe de conformidad y paso por ITV para legalizar tu reforma y anotarla en ficha técnica.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
