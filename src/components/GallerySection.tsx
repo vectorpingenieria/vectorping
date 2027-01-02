@@ -94,7 +94,7 @@ export function GallerySection({onRequestSimilar}: GallerySectionProps) {
                 <SafeImage
                   src={item.image}
                   alt={item.imageAlt}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                  className="h-full w-full object-contain bg-slate-900"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
                 <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-slate-950/80 px-2.5 py-1 text-xs font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
@@ -154,7 +154,7 @@ export function GallerySection({onRequestSimilar}: GallerySectionProps) {
               <SafeImage
                 src={selectedItem.image}
                 alt={selectedItem.imageAlt}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain bg-slate-900"
               />
             </div>
 
