@@ -55,7 +55,7 @@ export const HERO_CONTENT = {
     'Homologaciones y reformas de vehículos con y sin proyecto técnico: te asesoramos, preparamos la documentación y te acompañamos en el paso por ITV.',
   primaryCta: 'SOLICITAR PRESUPUESTO',
   secondaryCta: 'CONSULTAR SERVICIOS',
-  heroImage: '/src/assets/images/hero_modified_coupe_1797432615602.jpg',
+  heroImage: '/assets/clientes/golf-perfil-vector-plus.jpg',
   heroImageAlt:
     'Vehículo deportivo modificado con alerón de carbono, llantas forjadas y suspensión rebajada en estudio técnico de ingeniería',
   advantages: [
@@ -141,7 +141,7 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Redacción ágil y precisa de fichas técnicas reducidas firmadas por ingeniero competente para la matriculación de vehículos importados en España.',
     highlightTag: 'Express · 4 h',
     highlightNote: 'Posibilidad de tramitación express en 4 horas cuando la documentación lo permita.',
-    image: '/src/assets/images/imported_tourer_bay_1797432617029.jpg',
+    image: '/assets/clientes/importado-arkana-vector-plus.jpg',
     imageAlt: 'Turismo europeo importado en zona de verificación técnica para emisión de ficha reducida',
     iconName: 'fileCheck',
     items: [
@@ -237,8 +237,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [   { id: 'cliente-aleron', title: '
     description:
       'Estudio de carrocería exterior para alerón trasero, faldones laterales y llantas forjadas en coupé deportivo.',
     scopeSummary: 'Carrocería exterior · Ancho de vías · Documentación técnica',
-    image: '/src/assets/images/hero_modified_coupe_1797432615602.jpg',
-    imageAlt: 'Coupé deportivo azul oscuro con alerón trasero y llantas deportivas homologadas',
+    image: '/assets/clientes/golf-perfil-vector-plus.jpg',
+    imageAlt: 'Vehículo negro de perfil con suspensión y alerón',
   },
   {
     id: 'suspension-roscada-frenos',
@@ -267,18 +267,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [   { id: 'cliente-aleron', title: '
     description:
       'Acondicionamiento interior de vivienda con mobiliario anclado, instalación eléctrica 12V/230V, cocina y asientos giratorios.',
     scopeSummary: 'Instalación eléctrica · Mobiliario · Bases giratorias',
-    image: '/src/assets/images/camper_interior_living_1797432617912.jpg',
-    imageAlt: 'Interior de furgoneta camperizada con muebles de madera, cocina y asientos delanteros giratorios',
-  },
-  {
-    id: 'berlina-difusor-escape',
-    title: 'Difusor trasero, lip de maletero y escape',
-    category: 'Deportivos y Aero',
-    description:
-      'Reforma de carrocería trasera con difusor integrado, lip aerodinámico y modificación de tramo final de escape.',
-    scopeSummary: 'Difusor trasero · Escape homologado · Carrocería',
-    image: '/src/assets/images/sport_aero_diffuser_1797432617466.jpg',
-    imageAlt: 'Berlina deportiva con difusor trasero, spoiler de maletero y cuádruple salida de escape',
+    image: '/assets/clientes/autocaravana-cocina-vector-plus.jpg',
+    imageAlt: 'Cocina interior de autocaravana',
   },
   {
     id: 'turismo-importacion-ue',
@@ -287,8 +277,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [   { id: 'cliente-aleron', title: '
     description:
       'Elaboración de ficha reducida y verificación documental previa para matriculación de vehículo procedente de la Unión Europea.',
     scopeSummary: 'Ficha reducida · Importación UE · Matriculación ITV',
-    image: '/src/assets/images/imported_tourer_bay_1797432617029.jpg',
-    imageAlt: 'Vehículo gran turismo plateado en nave de inspección técnica para ficha reducida',
+    image: '/assets/clientes/importado-arkana-vector-plus.jpg',
+    imageAlt: 'Vehículo negro importado con matrícula tapada',
   },
 ];
 
