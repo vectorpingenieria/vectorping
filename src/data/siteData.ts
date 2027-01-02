@@ -57,7 +57,7 @@ export const HERO_CONTENT = {
   secondaryCta: 'CONSULTAR SERVICIOS',
   heroImage: '/assets/clientes/golf-perfil-vector-plus.jpg',
   heroImageAlt:
-    'Vehículo deportivo modificado con alerón de carbono, llantas forjadas y suspensión rebajada en estudio técnico de ingeniería',
+    'Vehículo negro de perfil con suspensión y alerón',
   advantages: [
     {
       title: 'Atención personalizada',
@@ -87,8 +87,8 @@ export const SERVICES_LIST: ServiceItem[] = [
     formOptionValue: 'Homologación de reformas de vehículos',
     summary:
       'Estudio técnico y gestión documental para legalizar modificaciones mecánicas, dinámicas y exteriores en turismos, todoterrenos y vehículos comerciales.',
-    image: '/src/assets/images/suspension_coilover_detail_1797432616946.jpg',
-    imageAlt: 'Detalle técnico de suspensión roscada, llanta forjada y sistema de frenos en bahía de ingeniería',
+    image: '/assets/clientes/suspension-roscada-vector-plus.jpg',
+    imageAlt: 'Detalle real de suspensión roscada',
     iconName: 'wrench',
     items: [
       'Suspensiones',
@@ -114,8 +114,8 @@ export const SERVICES_LIST: ServiceItem[] = [
     formOptionValue: 'Homologación de autocaravanas y camper',
     summary:
       'Legalización integral de furgonetas camperizadas y vehículos vivienda, verificando distribución interior, anclajes e instalaciones reglamentarias.',
-    image: '/src/assets/images/camper_van_exterior_1797432617140.jpg',
-    imageAlt: 'Furgoneta camper equipada con claraboyas, toldo lateral y neumáticos todo terreno',
+    image: '/assets/clientes/autocaravana-exterior-vector-plus.jpg',
+    imageAlt: 'Camper blanca exterior con matrícula tapada',
     iconName: 'caravan',
     items: [
       'Instalaciones eléctricas',
@@ -247,8 +247,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [   { id: 'cliente-aleron', title: '
     description:
       'Legalización de suspensión regulable en altura, cambio de llantas y conjunto neumático con verificación de cotas.',
     scopeSummary: 'Suspensión · Llantas y neumáticos · Revisión de alturas',
-    image: '/src/assets/images/suspension_coilover_detail_1797432616946.jpg',
-    imageAlt: 'Suspensión roscada con muelle helicoidal, disco ranurado y llanta forjada bronce',
+    image: '/assets/clientes/suspension-roscada-vector-plus.jpg',
+    imageAlt: 'Detalle real de suspensión roscada',
   },
   {
     id: 'camper-overland-exterior',
@@ -257,8 +257,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [   { id: 'cliente-aleron', title: '
     description:
       'Legalización exterior de claraboyas, ventanas practicables, baca de techo, toldo lateral y neumáticos todo terreno.',
     scopeSummary: 'Vehículo vivienda · Claraboyas y toldo · Neumáticos AT',
-    image: '/src/assets/images/camper_van_exterior_1797432617140.jpg',
-    imageAlt: 'Furgoneta camper gris y blanca con claraboya de techo, escalera y toldo lateral',
+    image: '/assets/clientes/autocaravana-exterior-vector-plus.jpg',
+    imageAlt: 'Camper blanca exterior con matrícula tapada',
   },
   {
     id: 'camper-interior-vivienda',
