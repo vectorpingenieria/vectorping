@@ -109,7 +109,7 @@ export function ServicesSection({onSelectService}: ServicesSectionProps) {
                     <SafeImage
                       src={service.image}
                       alt={service.imageAlt || service.title}
-                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                      className="h-full w-full object-contain bg-slate-900"
                     />
                   </div>
                 ) : (
