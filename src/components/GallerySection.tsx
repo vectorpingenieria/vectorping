@@ -24,8 +24,7 @@ export function GallerySection({onRequestSimilar}: GallerySectionProps) {
     
   }, []);
 
-      const scrollToIndex = (index: number) => { trackRef.current?.children[index]?.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'}); }; const handleScroll = () => { const track = trackRef.current; if (!track) return; const center = track.scrollLeft + track.clientWidth / 2; let best = 0; let bestDistance = Infinity; Array.from(track.children).forEach((child, index) => { const el = child as HTMLElement; const distance = Math.abs(el.offsetLeft - track.offsetLeft + el.clientWidth / 2 - center); if (distance < bestDistance) { bestDistance = distance; best = index; } }); setActiveIndex(best); }; const handleRequestFromModal = (item: GalleryItem) => { const mappedService =
-      const handleRequestFromModal = (item: GalleryItem) => { const mappedService = item.category === 'Camper y Autocaravanas'
+            const scrollToIndex = (index: number) => { trackRef.current?.children[index]?.scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'}); }; const handleScroll = () => { const track = trackRef.current; if (track) setActiveIndex(Math.min(5, Math.round(track.scrollLeft / (track.clientWidth * 0.7)))); }; const handleRequestFromModal = (item: GalleryItem) => { const mappedService = item.category === 'Camper y Autocaravanas'
         ? 'Homologación de autocaravanas y camper'
         : item.category === 'Importación'
           ? 'Ficha técnica reducida (express en 4 h)'
