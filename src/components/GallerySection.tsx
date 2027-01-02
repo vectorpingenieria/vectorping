@@ -97,14 +97,14 @@ export function GallerySection({onRequestSimilar}: GallerySectionProps) {
       <div className="mt-4 flex items-center justify-center gap-3"><button type="button" aria-label="Foto anterior" onClick={() => scrollToIndex(Math.max(0, activeIndex - 1))} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700"><ChevronLeft className="h-5 w-5" /></button>{/* {filteredItems.map((item, index) => (<button key={item.id} type="button" aria-label={`Ir a la foto ${index + 1}: ${item.title}`} onClick={() => scrollToIndex(index)} className={index === activeIndex ? 'h-2.5 w-8 rounded-full bg-blue-700 transition-all' : 'h-2.5 w-2.5 rounded-full bg-slate-300 transition-all'} />))} */}<button type="button" aria-label="Foto siguiente" onClick={() => scrollToIndex(Math.min(filteredItems.length - 1, activeIndex + 1))} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700"><ChevronRight className="h-5 w-5" /></button></div>{/* Modal lightbox de detalle */}
       {selectedItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="gallery-modal-title"
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="w-full max-w-3xl overflow-hidden rounded-xl border border-slate-800 bg-[#0E1729] text-white shadow-2xl"
+            <div className="w-full max-w-3xl overflow-hidden rounded-xl border border-slate-800 bg-[#0E1729] text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
