@@ -29,8 +29,8 @@ export function Hero() {
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
           <div className="max-w-3xl">
             <p className="mb-4 text-sm font-semibold tracking-wide text-blue-400">
-              Ingeniería del automóvil · Homologaciones · Fichas reducidas{' '}
-              <span className="text-orange-400">express en 4 h</span>
+              Homologaciones y reformas de vehículos · Con y sin proyecto técnico
+              
             </p>
 
             <h1 className="max-w-2xl text-balance text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
