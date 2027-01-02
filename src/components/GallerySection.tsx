@@ -1,5 +1,5 @@
-import {ArrowRight, Maximize2, X} from 'lucide-react';
-import {useMemo, useState} from 'react';
+import {ArrowRight, ChevronLeft, ChevronRight, Maximize2, X} from 'lucide-react';
+import {useMemo, useRef, useState} from 'react';
 import {GALLERY_ITEMS, type GalleryItem} from '../data/siteData';
 import {SafeImage} from './SafeImage';
 
@@ -7,26 +7,26 @@ interface GallerySectionProps {
   onRequestSimilar: (categoryTitle: string) => void;
 }
 
-const CATEGORIES: Array<'Todos' | GalleryItem['category']> = [
-  'Todos',
-  'Deportivos y Aero',
-  'Suspensión y Llantas',
-  'Camper y Autocaravanas',
-  'Importación', 'Frenada',
+const CAROUSEL_IMAGES = [
+  '/assets/clientes/mercedes-amg-trasera-vector-plus.jpg',
+  '/assets/clientes/cupra-trasera-vector-plus.jpg',
+  '/assets/clientes/frenada-vector-plus.jpg',
+  '/assets/clientes/frenada-pinza-vector-plus.jpg',
+  '/assets/clientes/autocaravana-interior-vector-plus.jpg', '/assets/clientes/autocaravana-cocina-vector-plus.jpg',
 ];
 
 export function GallerySection({onRequestSimilar}: GallerySectionProps) {
-  const [activeCategory, setActiveCategory] = useState<'Todos' | GalleryItem['category']>('Todos');
+  const [activeIndex, setActiveIndex] = useState(0); const trackRef = useRef<HTMLDivElement>(null);
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
 
   const filteredItems = useMemo(() => {
-    if (activeCategory === 'Todos') return GALLERY_ITEMS;
-    return GALLERY_ITEMS.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+    return GALLERY_ITEMS.filter((item) => CAROUSEL_IMAGES.includes(item.image)).sort((a, b) => CAROUSEL_IMAGES.indexOf(a.image) - CAROUSEL_IMAGES.indexOf(b.image));
+    
+  }, []);
 
-  const handleRequestFromModal = (item: GalleryItem) => {
-    const mappedService =
-      item.category === 'Camper y Autocaravanas'
+  const scrollToIndex = (index: number) => { const track = trackRef.current; if (!track) return; const card = track.children[index] as HTMLElement | undefined; if (card) track.scrollTo({left: card.offsetLeft - track.offsetLeft, behavior: 'smooth'}); }; const handleScroll = () => { const track = trackRef.current; if (!track) return; const center = track.scrollLeft + track.clientWidth / 2; let best = 0; let bestDistance = Infinity; Array.from(track.children).forEach((child, index) => { const el = child as HTMLElement; const distance = Math.abs(el.offsetLeft - track.offsetLeft + el.clientWidth / 2 - center); if (distance < bestDistance) { bestDistance = distance; best = index; } }); setActiveIndex(best); }; const handleRequestFromModal = (item: GalleryItem) => {
+    const handleScroll = () => { const track = trackRef.current; if (!track) return; const center = track.scrollLeft + track.clientWidth / 2; let best = 0; let bestDistance = Infinity; Array.from(track.children).forEach((child, index) => { const el = child as HTMLElement; const distance = Math.abs(el.offsetLeft - track.offsetLeft + el.clientWidth / 2 - center); if (distance < bestDistance) { bestDistance = distance; best = index; } }); setActiveIndex(best); }; const handleRequestFromModal = (item: GalleryItem) => { const mappedService =
+      const handleRequestFromModal = (item: GalleryItem) => { const mappedService = item.category === 'Camper y Autocaravanas'
         ? 'Homologación de autocaravanas y camper'
         : item.category === 'Importación'
           ? 'Ficha técnica reducida (express en 4 h)'
@@ -44,46 +44,20 @@ export function GallerySection({onRequestSimilar}: GallerySectionProps) {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold tracking-wide text-blue-700">
-              Galería de trabajos y proyectos
+              Trabajos de clientes
             </p>
             <h2 className="mt-2 text-balance text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Vehículos modificados, camperizaciones e importaciones
+              Ejemplos reales
             </h2>
           </div>
 
-          {/* Filtros interactivos por categoría */}
-          <div
-            role="tablist"
-            aria-label="Filtrar trabajos por categoría"
-            className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-200 bg-white p-1"
-          >
-            {CATEGORIES.map((category) => {
-              const isActive = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveCategory(category)}
-                  className={`min-h-[38px] shrink-0 cursor-pointer whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-blue-600 ${
-                    isActive
-                      ? 'bg-slate-900 text-white'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div ref={trackRef} onScroll={handleScroll} className="mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {filteredItems.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-200 hover:shadow-md"
+              className="group flex w-[85%] shrink-0 snap-center flex-col overflow-hidden sm:w-[60%] lg:w-[40%] rounded-xl border border-slate-200 bg-white transition-shadow duration-200 hover:shadow-md"
             >
               <button
                 type="button"
@@ -104,14 +78,14 @@ export function GallerySection({onRequestSimilar}: GallerySectionProps) {
               </button>
 
               <div className="flex flex-1 flex-col p-5">
-                <p className="text-xs font-semibold text-blue-700">{item.category}</p>
+                
                 <h3 className="mt-1.5 text-base font-bold leading-snug text-slate-900">
                   {item.title}
                 </h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                <p className="hidden">
                   {item.description}
                 </p>
-                <p className="mt-4 border-t border-slate-100 pt-3 text-xs font-medium text-slate-500">
+                <p className="hidden">
                   {item.scopeSummary}
                 </p>
               </div>
@@ -120,7 +94,7 @@ export function GallerySection({onRequestSimilar}: GallerySectionProps) {
         </div>
       </div>
 
-      {/* Modal lightbox de detalle */}
+      <div className="mt-4 flex items-center justify-center gap-3"><button type="button" aria-label="Foto anterior" onClick={() => scrollToIndex(Math.max(0, activeIndex - 1))} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700"><ChevronLeft className="h-5 w-5" /></button>{/* {filteredItems.map((item, index) => (<button key={item.id} type="button" aria-label={`Ir a la foto ${index + 1}: ${item.title}`} onClick={() => scrollToIndex(index)} className={index === activeIndex ? 'h-2.5 w-8 rounded-full bg-blue-700 transition-all' : 'h-2.5 w-2.5 rounded-full bg-slate-300 transition-all'} />))} */}<button type="button" aria-label="Foto siguiente" onClick={() => scrollToIndex(Math.min(filteredItems.length - 1, activeIndex + 1))} className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700"><ChevronRight className="h-5 w-5" /></button></div>{/* Modal lightbox de detalle */}
       {selectedItem && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
