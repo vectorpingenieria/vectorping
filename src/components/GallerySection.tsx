@@ -12,7 +12,7 @@ const CATEGORIES: Array<'Todos' | GalleryItem['category']> = [
   'Deportivos y Aero',
   'Suspensión y Llantas',
   'Camper y Autocaravanas',
-  'Importación',
+  'Importación', 'Frenada',
 ];
 
 export function GallerySection({onRequestSimilar}: GallerySectionProps) {
