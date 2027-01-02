@@ -22,7 +22,7 @@ export interface ProcessStep {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Deportivos y Aero' | 'Suspensión y Llantas' | 'Camper y Autocaravanas' | 'Importación';
+  category: 'Deportivos y Aero' | 'Suspensión y Llantas' | 'Camper y Autocaravanas' | 'Importación' | 'Frenada';
   description: string;
   scopeSummary: string;
   image: string;
@@ -229,7 +229,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
 ];
 
 // Para añadir nuevas fotografías en el futuro, basta con agregar un nuevo objeto a este array.
-export const GALLERY_ITEMS: GalleryItem[] = [
+export const GALLERY_ITEMS: GalleryItem[] = [   { id: 'cliente-aleron', title: 'Alerón', category: 'Deportivos y Aero', description: 'Alerón trasero en carrocería, con estudio técnico de la reforma para su legalización.', scopeSummary: 'Alerón · Carrocería · Documentación técnica', image: '/assets/clientes/mercedes-amg-trasera-vector-plus.jpg', imageAlt: 'Vista trasera de vehículo blanco con alerón' },   { id: 'cliente-difusor-aleron', title: 'Difusor y alerón', category: 'Deportivos y Aero', description: 'Difusor y alerón traseros, con revisión técnica del conjunto aerodinámico.', scopeSummary: 'Difusor · Alerón · Carrocería', image: '/assets/clientes/cupra-trasera-vector-plus.jpg', imageAlt: 'Vista trasera de vehículo gris con difusor y alerón' },   { id: 'cliente-suspension-aleron', title: 'Suspensión y alerón', category: 'Suspensión y Llantas', description: 'Suspensión y alerón, con comprobación de alturas y documentación de la reforma.', scopeSummary: 'Suspensión · Alerón · Alturas', image: '/assets/clientes/golf-perfil-vector-plus.jpg', imageAlt: 'Vista de perfil de vehículo negro con suspensión y alerón' },   { id: 'cliente-frenada', title: 'Frenada', category: 'Frenada', description: 'Disco de freno y pinza, con estudio técnico del sistema de frenada.', scopeSummary: 'Frenada · Disco · Pinza', image: '/assets/clientes/frenada-vector-plus.jpg', imageAlt: 'Disco de freno con pinza azul' },
   {
     id: 'deportivo-aero-carbono',
     title: 'Alerón trasero y paquete aerodinámico',
