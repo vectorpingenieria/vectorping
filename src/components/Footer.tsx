@@ -27,9 +27,9 @@ export function Footer({onOpenLegal}: FooterProps) {
               />
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
-              Ingeniería especializada en homologación de reformas de vehículos, camperizaciones,
-              autocaravanas, homologaciones individuales y fichas técnicas reducidas con opción
-              express en {COMPANY_CONFIG.reducedSheetTurnaround}.
+              Homologaciones y reformas de vehículos con y sin proyecto técnico: te asesoramos,
+              preparamos la documentación y te acompañamos en el paso por ITV.
+              
             </p>
             <div className="mt-5 flex flex-col gap-2.5 text-sm">
               <a
